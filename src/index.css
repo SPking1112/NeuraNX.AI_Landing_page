@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic Web3 Design System */
+
+@layer base {
+  :root {
+    /* Core background colors - Neuranx Palette */
+    --background: 197 100% 12%;          /* #012d3f */
+    --background-deep: 197 100% 4%;      /* #000f15 */
+    --foreground: 210 20% 95%;           /* #e5e7eb */
+
+    /* Card and surface colors */
+    --card: 197 100% 14%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 197 100% 14%;
+    --popover-foreground: 210 20% 95%;
+
+    /* Brand colors - Neuranx Palette */
+    --primary: 197 100% 33%;             /* #0277a9 */
+    --primary-glow: 195 100% 50%;        /* #00C6FF */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 197 100% 16%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 197 100% 18%;
+    --muted-foreground: 210 16% 63%;     /* #9ca3af */
+
+    --accent: 195 100% 50%;              /* #00C6FF */
+    --accent-foreground: 197 100% 4%;
+
+    /* Glass effect colors */
+    --glass: 197 100% 16%;
+    --glass-border: 210 20% 35%;
+
+    /* Glow effects */
+    --neon-blue: 195 100% 50%;           /* #00C6FF */
+    --neon-cyan: 180 100% 50%;
+    --glow-strong: 195 100% 60%;
+
+    /* Gradients - Neuranx with new palette */
+    --gradient-primary: linear-gradient(135deg, hsl(197 100% 12%) 0%, hsl(197 100% 4%) 50%, hsl(197 100% 16%) 100%);
+    --gradient-glow: linear-gradient(135deg, hsl(var(--neon-blue) / 0.3), hsl(var(--accent) / 0.2));
+    --gradient-button: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(197 100% 12%) 0%, hsl(197 100% 4%) 100%);
+
+    /* Shadows and glows */
+    --shadow-glow: 0 0 20px hsl(var(--neon-blue) / 0.3);
+    --shadow-glow-strong: 0 0 40px hsl(var(--neon-blue) / 0.5);
+    --shadow-glass: 0 8px 32px hsl(197 100% 4% / 0.3);
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 20%;
+    --input: 220 27% 8%;
+    --ring: 195 100% 50%;
+
+    --radius: 1rem;
+
+    /* Animation durations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Dark mode variables - same as root for dark theme */
+    --background: 197 100% 4%;           /* #000f15 */
+    --background-deep: 197 100% 2%;      /* darker */
+    --foreground: 210 20% 95%;           /* #e5e7eb */
+    
+    --card: 197 100% 6%;
+    --card-foreground: 210 20% 95%;
+    
+    --primary: 197 100% 33%;             /* #0277a9 */
+    --primary-glow: 195 100% 50%;        /* #00C6FF */
+    
+    --muted: 197 100% 8%;
+    --muted-foreground: 210 16% 63%;     /* #9ca3af */
+  }
+
+  [data-theme="light"] {
+    /* Light mode adjustments */
+    --background: 210 20% 98%;           /* #f8fafc */
+    --background-deep: 210 20% 95%;      /* #f1f5f9 */
+    --foreground: 222.2 84% 4.9%;        /* #020617 */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    
+    --primary: 197 100% 33%;             /* #0277a9 */
+    --primary-foreground: 0 0% 100%;
+    
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%; /* #64748b */
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    background: var(--gradient-primary);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+  }
+  
+  /* Dark/Light mode support */
+  @media (prefers-color-scheme: light) {
+    body {
+      background: hsl(210 20% 98%);
+    }
+  }
+}
+
+@layer components {
+  /* Glass effect utilities */
+  .glass {
+    background: hsl(var(--glass) / 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border) / 0.3);
+  }
+
+  .glass-strong {
+    background: hsl(var(--glass) / 0.2);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--glass-border) / 0.4);
+  }
+
+  /* Glow effects */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-strong {
+    box-shadow: var(--shadow-glow-strong);
+  }
+
+  .glow-border {
+    border: 1px solid hsl(var(--neon-blue) / 0.5);
+    box-shadow: 0 0 10px hsl(var(--neon-blue) / 0.3);
+  }
+
+  /* Button variants */
+  .btn-glass-dark {
+    @apply glass rounded-full px-6 py-3 text-foreground hover:bg-glass/20 transition-all duration-300;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .btn-glass-light {
+    @apply glass-strong rounded-full px-6 py-3 bg-foreground/10 text-foreground hover:bg-foreground/20 hover:glow transition-all duration-300;
+  }
+
+  .btn-demo {
+    @apply rounded-full px-6 py-2 bg-gradient-to-r from-primary to-accent text-primary-foreground font-medium hover:glow-strong transition-all duration-300;
+  }
+
+  /* Neon text */
+  .text-neon {
+    color: hsl(var(--neon-blue));
+    text-shadow: 0 0 10px hsl(var(--neon-blue) / 0.5);
+  }
+
+  /* Animated backgrounds */
+  .bg-gradient-animated {
+    background: var(--gradient-primary);
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Circular glow elements */
+  .glow-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsl(var(--neon-blue) / 0.3) 0%, transparent 70%);
+    filter: blur(1px);
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+  }
+}
